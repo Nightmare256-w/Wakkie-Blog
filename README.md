@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# Wakkie
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React single-page application (SPA) with login, protected routes, and full CRUD for posts using the [JSONPlaceholder](https://jsonplaceholder.typicode.com) API.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Login screen** — username/password, Remember Me, form validation, toast feedback, social login UI
+- **Authentication** — protected routes, session/local storage tokens, logout
+- **Posts feed** — browse all posts with pagination and caching
+- **My Posts** — full CRUD (Create, Read, Update, Delete) for user posts
+- **Pagination** — page controls with item counts on both post pages
+- **Caching** — localStorage cache with 5-minute TTL to reduce API latency
+- **Responsive layout** — sidebar, navbar, mobile-friendly design
 
-### `npm start`
+## Demo credentials
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Field    | Value     |
+|----------|-----------|
+| Username | `admin`   |
+| Password | `123456`  |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+- React 19
+- React Router 7
+- React Toastify
+- React Icons
+- JSONPlaceholder REST API
+- CSS (custom, no UI framework)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 18+ (Node 20+ recommended)
+- npm
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/nightmare256-w/wakkie.git
+cd wakkie
+npm install
+```
 
-### `npm run eject`
+### Run locally
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Production build
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run build
+```
 
-## Learn More
+## Project structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+src/
+├── api/
+│   └── postsApi.js       # CRUD API calls
+├── components/
+│   ├── Floatingbtn.jsx   # Floating add-post button
+│   ├── Layout.jsx        # App shell (sidebar + navbar)
+│   ├── LoginForm.jsx     # Login form
+│   ├── NavBar.jsx
+│   ├── Pagination.jsx
+│   ├── Postform.jsx      # Create/edit post modal
+│   ├── ProtectedRoute.jsx
+│   └── SideBar.jsx
+├── hooks/
+│   └── usePagination.js
+├── pages/
+│   ├── Login.jsx
+│   ├── Myposts.jsx       # CRUD page
+│   └── Posts.jsx         # All posts feed
+└── utils/
+    └── postsCache.js     # localStorage caching
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Routes
 
-### Code Splitting
+| Path       | Description              | Auth required |
+|------------|--------------------------|---------------|
+| `/`        | Login                    | No            |
+| `/login`   | Login                    | No            |
+| `/posts`   | All posts (paginated)    | Yes           |
+| `/myposts` | My posts with CRUD       | Yes           |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## API
 
-### Analyzing the Bundle Size
+Uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/):
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- `GET /posts` — list all posts
+- `GET /posts?userId=1` — list user posts
+- `POST /posts` — create post
+- `PUT /posts/:id` — update post
+- `DELETE /posts/:id` — delete post
 
-### Making a Progressive Web App
+> Note: JSONPlaceholder is a fake API. Create/update/delete responses are simulated; changes persist in app state and localStorage cache until refresh.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Author
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+nightmare256-w
