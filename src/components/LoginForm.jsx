@@ -31,40 +31,47 @@ function LoginForm() {
 
     return (
         <div className="login-card">
-            <h1 className="login-title">Welcome back</h1>
-            <p className="login-subtitle">Sign in to your account</p>
-
-            <form className="login-form" onSubmit={handleSubmit}>
+        <h1 className="login-title">Welcome back</h1>
+        <p className="login-subtitle">Sign in to your account</p>
+    
+        <form className="login-form" onSubmit={handleSubmit}>
+            <input
+                type="text"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+            />
+    
+            <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+            />
+    
+            {/* Forgot Password Link */}
+            <div className="forgot-password">
+                <a href="/forgot-password">Forgot Password?</a>
+            </div>
+    
+            {error && <p className="error-message">{error}</p>}
+    
+            <button type="submit">Sign in</button>
+    
+            <label className="remember-me">
                 <input
-                    type="text"
-                    placeholder="Username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(e) => setRemember(e.target.checked)}
                 />
-
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
-
-                {error && <p className="error-message">{error}</p>}
-
-                <button type="submit">Sign in</button>
-
-                <label className="remember-me">
-                    <input
-                        type="checkbox"
-                        checked={remember}
-                        onChange={(e) => setRemember(e.target.checked)}
-                    />
-                    Remember me
-                </label>
-
-                <p className="login-footer">
-                    Don't have an account? <a href="/register">Register here</a>
-                </p>
+                Remember me
+            </label>
+    
+            <p className="login-footer">
+                Don't have an account?{" "}
+                <a href="/register">Register here</a>
+            </p>
+        
 
                 <div className="social-login">
                     <p className="social-divider">
@@ -92,6 +99,7 @@ function LoginForm() {
                         Continue with X
                     </button>
                 </div>
+
             </form>
         </div>
     );

@@ -26,7 +26,7 @@ A responsive React single-page application (SPA) with login, protected routes, a
 - React Toastify
 - React Icons
 - JSONPlaceholder REST API
-- CSS (custom, no UI framework)
+- CSS 
 
 ## Getting started
 
